@@ -473,7 +473,6 @@ fn search<NODE: NodeType>(
         && eval + td.stack[ply - 1].eval > 59
     {
         depth -= 1;
-        td.stack[ply - 1].reduction += 1024;
     }
 
     let potential_singularity = depth >= 5 + tt_pv as i32
