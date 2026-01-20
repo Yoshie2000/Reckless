@@ -223,7 +223,15 @@ impl ContinuationHistory {
 
 impl Default for ContinuationHistory {
     fn default() -> Self {
-        Self { entries: zeroed_box() }
+        let mut result = Self { entries: zeroed_box() };
+        result.entries
+            .as_flattened_mut()
+            .as_flattened_mut()
+            .as_flattened_mut()
+            .as_flattened_mut()
+            .as_flattened_mut()
+            .fill(630);
+        result
     }
 }
 
