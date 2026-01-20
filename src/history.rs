@@ -213,8 +213,7 @@ impl ContinuationHistory {
         let base =
             unsafe { & *td.stack[ply - 1].conthist }[piece][to] as i32 +
             unsafe { & *td.stack[ply - 2].conthist }[piece][to] as i32 +
-            unsafe { & *td.stack[ply - 4].conthist }[piece][to] as i32 +
-            unsafe { & *td.stack[ply - 6].conthist }[piece][to] as i32;
+            unsafe { & *td.stack[ply - 4].conthist }[piece][to] as i32;
         
         let entry = &mut unsafe { &mut *subtable_ptr }[piece][to];
         apply_gigachad_bonus::<{ Self::MAX_HISTORY }>(entry, base, bonus);
