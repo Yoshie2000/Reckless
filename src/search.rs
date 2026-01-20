@@ -347,7 +347,7 @@ fn search<NODE: NodeType>(
                     let entry = &td.stack[ply - 2];
                     if entry.mv.is_some() {
                         let bonus = (115 * depth - 34).min(1776);
-                        td.continuation_history.update(entry.conthist, td.stack[ply - 1].piece, pcm_move.to(), bonus);
+                        td.continuation_history.update(td, ply, entry.conthist, td.stack[ply - 1].piece, pcm_move.to(), bonus);
                     }
                 }
             }
@@ -1051,7 +1051,7 @@ fn search<NODE: NodeType>(
             let entry = &td.stack[ply - 2];
             if entry.mv.is_some() {
                 let bonus = (156 * depth - 38).min(1169);
-                td.continuation_history.update(entry.conthist, td.stack[ply - 1].piece, pcm_move.to(), bonus);
+                td.continuation_history.update(td, ply, entry.conthist, td.stack[ply - 1].piece, pcm_move.to(), bonus);
             }
         } else if pcm_move.is_noisy() {
             let captured = td.board.captured_piece().unwrap_or_default().piece_type();
@@ -1346,7 +1346,7 @@ fn update_continuation_histories(td: &mut ThreadData, ply: isize, piece: Piece, 
     for offset in [1, 2, 4, 6] {
         let entry = &td.stack[ply - offset];
         if entry.mv.is_some() {
-            td.continuation_history.update(entry.conthist, piece, sq, bonus);
+            td.continuation_history.update(td, ply, entry.conthist, piece, sq, bonus);
         }
     }
 }
